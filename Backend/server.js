@@ -8,6 +8,9 @@ import adminRoutes from "./routes/adminRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import cartRoutes from "./routes/cartRoutes.js";
+import orderRoutes from "./routes/orderRoute.js"
+
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 
 dotenv.config(); // ✅ MUST BE FIRST
 connectDB();
@@ -33,7 +36,9 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/category", categoryRoutes);
 app.use("/api/product", productRoutes);
 app.use("/api/cart", cartRoutes);
+app.use ("/api/order", orderRoutes)
 
+app.use("/api/dashboard", dashboardRoutes);
 // ======================
 // TEST ROUTE
 // ======================

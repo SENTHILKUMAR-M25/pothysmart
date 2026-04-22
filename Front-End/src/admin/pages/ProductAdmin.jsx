@@ -339,7 +339,7 @@
 //   const handleSubmit = async (e) => {
 //     e.preventDefault();
 //     if (form.variants.length === 0) return alert("Add at least one weight variant");
-    
+
 //     setLoading(true);
 //     const data = new FormData();
 //     data.append("name", form.name);
@@ -529,7 +529,7 @@ const ProductAdmin = () => {
     name: "",
     category: "",
     image: null,
-    variants: [] 
+    variants: []
   });
 
   const [currentVariant, setCurrentVariant] = useState({
@@ -571,7 +571,7 @@ const ProductAdmin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (form.variants.length === 0) return alert("Add at least one weight variant");
-    
+
     setLoading(true);
     const data = new FormData();
     data.append("name", form.name);
@@ -634,8 +634,8 @@ const ProductAdmin = () => {
           <h1 className="text-3xl font-black text-slate-900 tracking-tight">Product Catalog</h1>
           <p className="text-slate-500 font-medium">Manage your inventory, pricing, and variants.</p>
         </div>
-        <button 
-          onClick={() => setOpen(true)} 
+        <button
+          onClick={() => setOpen(true)}
           className="bg-green-600 hover:bg-green-700 text-white px-8 py-3.5 rounded-2xl flex items-center gap-2 font-bold shadow-lg shadow-green-200 transition-all active:scale-95"
         >
           <Plus size={20} strokeWidth={3} /> Add New Product
@@ -660,8 +660,8 @@ const ProductAdmin = () => {
                   <td className="p-5">
                     <div className="flex items-center gap-4">
                       <div className="w-14 h-14 rounded-2xl bg-slate-100 overflow-hidden border border-slate-200 flex-shrink-0">
-                        <img 
-                          src={`http://localhost:5000/uploads/${p.image}`} 
+                        <img
+                          src={`http://localhost:5000/uploads/${p.image}`}
                           className="w-full h-full object-contain p-1"
                           onError={(e) => e.target.src = "https://via.placeholder.com/150"}
                         />
@@ -678,16 +678,30 @@ const ProductAdmin = () => {
                     </span>
                   </td>
                   <td className="p-5">
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {p.variants && p.variants.length > 0 ? (
                         p.variants.map((v, i) => (
-                          <div key={i} className="bg-white border border-slate-200 px-2 py-1 rounded-lg shadow-sm flex flex-col">
-                            <span className="text-[10px] font-black text-slate-700">{v.weight}</span>
-                            <span className="text-[10px] text-green-600 font-bold">₹{v.currentPrice}</span>
+                          <div
+                            key={i}
+                            className="bg-white border border-slate-200 px-3 py-2 rounded-xl shadow-sm flex flex-col"
+                          >
+                            <span className="text-[11px] font-black text-slate-700">
+                              {v.weight}
+                            </span>
+
+                            <span className="text-[11px] text-green-600 font-bold">
+                              ₹{v.currentPrice}
+                            </span>
+
+                            <span className="text-[10px] text-red-500 font-semibold">
+                              Stock: {v.stock}
+                            </span>
                           </div>
                         ))
                       ) : (
-                        <span className="text-xs text-slate-300 italic">No variants</span>
+                        <span className="text-xs text-slate-300 italic">
+                          No variants
+                        </span>
                       )}
                     </div>
                   </td>
@@ -712,7 +726,7 @@ const ProductAdmin = () => {
       <AnimatePresence>
         {open && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}
               className="bg-white rounded-[32px] shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col"
             >
@@ -729,11 +743,11 @@ const ProductAdmin = () => {
                   {/* Basic Info */}
                   <div className="col-span-2 md:col-span-1">
                     <label className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 block">Product Name</label>
-                    <input value={form.name} onChange={(e) => setForm({...form, name: e.target.value})} className="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none font-medium" placeholder="e.g. Basmati Rice" required />
+                    <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none font-medium" placeholder="e.g. Basmati Rice" required />
                   </div>
                   <div className="col-span-2 md:col-span-1">
                     <label className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 block">Category</label>
-                    <select value={form.category} onChange={(e) => setForm({...form, category: e.target.value})} className="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none font-medium appearance-none" required>
+                    <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="w-full p-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-green-500 outline-none font-medium appearance-none" required>
                       <option value="">Choose Category</option>
                       {categories.map((c) => (<option key={c._id} value={c._id}>{c.name}</option>))}
                     </select>
@@ -741,26 +755,26 @@ const ProductAdmin = () => {
 
                   {/* Variant Creator Box */}
                   <div className="col-span-2 bg-slate-900 p-6 rounded-[24px] text-white shadow-inner">
-                    <h3 className="text-sm font-bold mb-4 flex items-center gap-2 opacity-80"><Tag size={16}/> Pricing & Weight Variants</h3>
-                    
+                    <h3 className="text-sm font-bold mb-4 flex items-center gap-2 opacity-80"><Tag size={16} /> Pricing & Weight Variants</h3>
+
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
                       <div className="space-y-1">
                         <span className="text-[10px] text-slate-400 uppercase font-bold">Weight</span>
-                        <input placeholder="500g" value={currentVariant.weight} onChange={(e) => setCurrentVariant({...currentVariant, weight: e.target.value})} className="w-full p-3 bg-white/10 border border-white/10 rounded-xl text-sm outline-none focus:border-white/40" />
+                        <input placeholder="500g" value={currentVariant.weight} onChange={(e) => setCurrentVariant({ ...currentVariant, weight: e.target.value })} className="w-full p-3 bg-white/10 border border-white/10 rounded-xl text-sm outline-none focus:border-white/40" />
                       </div>
                       <div className="space-y-1">
                         <span className="text-[10px] text-slate-400 uppercase font-bold">Stock</span>
-                        <input placeholder="10" type="number" value={currentVariant.stock} onChange={(e) => setCurrentVariant({...currentVariant, stock: e.target.value})} className="w-full p-3 bg-white/10 border border-white/10 rounded-xl text-sm outline-none focus:border-white/40" />
+                        <input placeholder="10" type="number" value={currentVariant.stock} onChange={(e) => setCurrentVariant({ ...currentVariant, stock: e.target.value })} className="w-full p-3 bg-white/10 border border-white/10 rounded-xl text-sm outline-none focus:border-white/40" />
                       </div>
                       <div className="space-y-1">
                         <span className="text-[10px] text-slate-400 uppercase font-bold">MRP Price</span>
-                        <input placeholder="₹100" type="number" value={currentVariant.marketPrice} onChange={(e) => setCurrentVariant({...currentVariant, marketPrice: e.target.value})} className="w-full p-3 bg-white/10 border border-white/10 rounded-xl text-sm outline-none focus:border-white/40" />
+                        <input placeholder="₹100" type="number" value={currentVariant.marketPrice} onChange={(e) => setCurrentVariant({ ...currentVariant, marketPrice: e.target.value })} className="w-full p-3 bg-white/10 border border-white/10 rounded-xl text-sm outline-none focus:border-white/40" />
                       </div>
                       <div className="space-y-1">
                         <span className="text-[10px] text-slate-400 uppercase font-bold">Offer Price</span>
                         <div className="flex gap-2">
-                          <input placeholder="₹80" type="number" value={currentVariant.currentPrice} onChange={(e) => setCurrentVariant({...currentVariant, currentPrice: e.target.value})} className="w-full p-3 bg-green-500/20 border border-green-500/30 rounded-xl text-sm text-green-400 outline-none focus:border-green-400" />
-                          <button type="button" onClick={handleAddVariant} className="bg-white text-slate-900 p-3 rounded-xl hover:bg-slate-100 transition-colors"><PlusCircle size={20}/></button>
+                          <input placeholder="₹80" type="number" value={currentVariant.currentPrice} onChange={(e) => setCurrentVariant({ ...currentVariant, currentPrice: e.target.value })} className="w-full p-3 bg-green-500/20 border border-green-500/30 rounded-xl text-sm text-green-400 outline-none focus:border-green-400" />
+                          <button type="button" onClick={handleAddVariant} className="bg-white text-slate-900 p-3 rounded-xl hover:bg-slate-100 transition-colors"><PlusCircle size={20} /></button>
                         </div>
                       </div>
                     </div>
@@ -773,7 +787,7 @@ const ProductAdmin = () => {
                             <p className="text-xs font-black">{v.weight}</p>
                             <p className="text-[10px] text-slate-400">₹{v.currentPrice} <span className="line-through opacity-50">₹{v.marketPrice}</span></p>
                           </div>
-                          <button type="button" onClick={() => removeVariantFromForm(i)} className="text-white/40 hover:text-red-400 transition-colors"><X size={14}/></button>
+                          <button type="button" onClick={() => removeVariantFromForm(i)} className="text-white/40 hover:text-red-400 transition-colors"><X size={14} /></button>
                         </div>
                       ))}
                       {form.variants.length === 0 && <p className="text-xs text-slate-500 italic">No variants added yet...</p>}
@@ -787,7 +801,7 @@ const ProductAdmin = () => {
                       <input type="file" onChange={(e) => {
                         const file = e.target.files[0];
                         if (file) {
-                          setForm({...form, image: file});
+                          setForm({ ...form, image: file });
                           setPreview(URL.createObjectURL(file));
                         }
                       }} className="absolute inset-0 opacity-0 cursor-pointer" />
@@ -804,8 +818,8 @@ const ProductAdmin = () => {
                   </div>
                 </div>
 
-                <button 
-                  disabled={loading} 
+                <button
+                  disabled={loading}
                   className="w-full py-5 rounded-[24px] font-black text-lg text-white bg-green-600 hover:bg-green-700 shadow-xl shadow-green-100 transition-all disabled:bg-slate-200 flex items-center justify-center gap-3"
                 >
                   {loading ? <Loader2 className="animate-spin" /> : isEdit ? "Update Product" : "Confirm & Save Product"}

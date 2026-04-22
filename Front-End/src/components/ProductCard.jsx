@@ -4,7 +4,7 @@ import { ChevronDown, ShoppingCart } from "lucide-react";
 
 const ProductCard = ({ product }) => {
   const variants =
-    product?.variants && product.variants.length > 0
+    product?.variants?.length > 0
       ? product.variants
       : [
           {
@@ -28,7 +28,7 @@ const ProductCard = ({ product }) => {
   };
 
   // =========================
-  // SESSION ID
+  // SESSION ID (SAFE FIX)
   // =========================
   const getSessionId = () => {
     let sessionId = sessionStorage.getItem("sessionId");
@@ -55,37 +55,57 @@ const ProductCard = ({ product }) => {
       : 0;
 
   // =========================
-  // ADD TO CART (FIXED)
+  // ADD TO CART (FIXED 400 ERROR)
   // =========================
-  const addToCart = async () => {
-    try {
-      setLoading(true);
 
-      const sessionId = getSessionId();
 
-      await axios.post("http://localhost:5000/api/cart/add", {
-        productId: product._id,
+const addToCart = async () => {
+  try {
+    setLoading(true);
 
-        // ✅ IMPORTANT FIX
-        weight: selectedVariant.weight,
-        price: selectedVariant.currentPrice, // 🔥 FIX PRICE 0 ISSUE
+    const token = sessionStorage.getItem("token");
 
-        quantity: 1,
-        sessionId,
-        userId: null,
-      });
+    let sessionId = sessionStorage.getItem("sessionId");
 
-      alert("Added to cart");
-    } catch (err) {
-      console.log("CART ERROR:", err.response?.data || err.message);
-      alert(err.response?.data?.msg || "Cart add failed");
-    } finally {
-      setLoading(false);
+    if (!sessionId) {
+      sessionId = crypto.randomUUID();
+      sessionStorage.setItem("sessionId", sessionId);
     }
-  };
+
+    const payload = {
+      productId: product?._id,
+      weight: selectedVariant?.weight,
+      quantity: 1,
+    };
+
+    const config = {
+      headers: {},
+    };
+
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    } else {
+      payload.sessionId = sessionId;
+    }
+
+    await axios.post(
+      "http://localhost:5000/api/cart/add",
+      payload,
+      config
+    );
+
+    alert("Added to cart");
+
+  } catch (err) {
+    console.log(err.response?.data);
+    alert(err.response?.data?.msg || "Cart failed");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
-    <div className="w-full max-w-[280px] bg-white rounded-2xl shadow-sm border p-4 flex flex-col">
+    <div className="w-full max-w-70 bg-white rounded-2xl shadow-sm border p-4 flex flex-col">
 
       {/* IMAGE */}
       <div className="h-40 flex items-center justify-center relative">
@@ -119,7 +139,6 @@ const ProductCard = ({ product }) => {
           ))}
         </select>
 
-        <ChevronDown size={16} className="absolute right-3 top-3" />
       </div>
 
       {/* PRICE */}

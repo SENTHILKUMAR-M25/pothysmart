@@ -1,8 +1,33 @@
 import Category from "../models/Category.js";
 import { generateCategoryId } from "../utils/generateCategoryId.js";
+// export const createCategory = async (req, res) => {
+//   try {
+//     const { name } = req.body;
+//     const image = req.file ? req.file.filename : null;
+
+//     const categoryId = await generateCategoryId();
+
+//     const category = await Category.create({
+//       categoryId,
+//       name,
+//       image,
+//     });
+
+//     res.json({ msg: "Category created", category });
+
+//   } catch (err) {
+//     res.status(500).json({ msg: "Server error" });
+//   }
+// };
+
 export const createCategory = async (req, res) => {
   try {
     const { name } = req.body;
+
+    if (!name) {
+      return res.status(400).json({ msg: "Name is required" });
+    }
+
     const image = req.file ? req.file.filename : null;
 
     const categoryId = await generateCategoryId();
@@ -13,12 +38,19 @@ export const createCategory = async (req, res) => {
       image,
     });
 
-    res.json({ msg: "Category created", category });
+    return res.status(201).json({
+      msg: "Category created",
+      category,
+    });
 
   } catch (err) {
-    res.status(500).json({ msg: "Server error" });
+    console.error("CREATE CATEGORY ERROR:", err);
+    return res.status(500).json({
+      msg: err.message,
+    });
   }
 };
+
 export const getCategories = async (req, res) => {
   try {
     const data = await Category.find();
